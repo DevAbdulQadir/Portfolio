@@ -23,13 +23,16 @@ const githubPagesRoutes = () => ({
   },
 });
 
-// Like GitHub Pages, send /Portfolio to /Portfolio/ instead of Vite's 404
+// Vite answers 404 for pages opened without the base path, so send
+// /Portfolio to /Portfolio/ and, for example, /about to /Portfolio/about
 const redirectToBase = () => {
   const addRedirect = (server) => {
     server.middlewares.use((req, res, next) => {
-      const [path, query] = req.url.split("?");
-      if (path !== base.slice(0, -1)) return next();
-      res.writeHead(302, { Location: query ? `${base}?${query}` : base });
+      const isPage = req.headers.accept?.includes("text/html");
+      if (!isPage || req.url.startsWith(base)) return next();
+      const { pathname, search } = new URL(req.url, "http://localhost");
+      const page = pathname === base.slice(0, -1) ? "" : pathname.replace(/^\/+/, "");
+      res.writeHead(302, { Location: base + page + search });
       res.end();
     });
   };

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import { Home } from "../pages/home";
 import { Portfolio } from "../pages/portfolio";
@@ -22,6 +22,7 @@ function PageTransition({ location, ...props }) {
       <main ref={nodeRef}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
+          <Route path="/index.html" element={<Navigate to="/" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/contact" element={<ContactUs />} />
