@@ -6,6 +6,12 @@
     --text-color-2: #fff;
     --text-color-3: rgb(204, 0, 0);
     --overlay-color: rgb(12 12 12 / 63%);
+    --card-bg: #1e1e1e;
+    --card-border: #333;
+    --track-bg: #333;
+    --muted-color: #aaa;
+    --accent-purple: #d65cc6;
+    color-scheme: dark;
 }
 
 [data-theme="light"] {
@@ -16,6 +22,12 @@
     --text-color-2: #000;
     --text-color-3: rgb(204, 0, 0);
     --overlay-color: rgb(255 255 255 / 70%);
+    --card-bg: #f5f5f5;
+    --card-border: #d5d5d5;
+    --track-bg: #d5d5d5;
+    --muted-color: #555;
+    --accent-purple: #b823a4;
+    color-scheme: light;
 }
 
 html,
@@ -93,4 +105,19 @@ code {
 
 .color_sec {
     color: var(--secondary-color);
+}
+
+:focus-visible {
+    outline: 2px solid var(--text-color-3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

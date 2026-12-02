@@ -2,7 +2,6 @@
 .project-section {
   position: relative !important;
   padding-bottom: 30px !important;
-  background-image: var(--section-background-color) !important;
 }
 .project-sectionA {
   
@@ -17,11 +16,11 @@
   height: auto !important;
 }
 .purple {
-  color: var(#b823a4) !important;
+  color: var(--accent-purple) !important;
 }
 .project-card-view {
   box-shadow: 0 4px 5px 3px rgba(81, 82, 85, 0.459) !important;
-  color: white !important;
+  color: var(--text-color) !important;
   background-color: transparent !important;
   opacity: 0.9 !important;
   transition: all 0.5s ease 0s !important;
@@ -46,7 +45,7 @@
    hyphens: none;
 }
 .project-heading {
-  color: white !important;
+  color: var(--text-color) !important;
   font-size: 2.3em !important;
   font-weight: 500 !important;
   padding-top: 10px !important;
@@ -56,7 +55,7 @@
 .project-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #e6dfff;
+  color: var(--text-color);
   margin-bottom: 10px;
   text-align: center;
 }
@@ -75,6 +74,13 @@
   height: auto;
   border-radius: 12px;
   object-fit: cover;
+}
+
+.project-unavailable {
+  align-self: center;
+  margin-top: auto;
+  padding: 10px 0;
+  color: var(--muted-color);
 }
 
 .project-button {

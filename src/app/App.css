@@ -4,6 +4,17 @@
     }
 }
 
+.page-stack {
+    position: relative;
+}
+
+/* Keep content clear of the fixed social icons */
+@media only screen and (min-width: 992px) {
+    .s_c {
+        padding-left: 60px;
+    }
+}
+
 .page-enter {
     transform: translateY(100%);
 }
